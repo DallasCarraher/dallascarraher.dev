@@ -361,28 +361,187 @@ kbd {
   right: 16px;
   color: var(--blue);
 }
-.coming-soon {
-  margin-top: 14px;
+.memory-card {
+  position: relative;
+  margin-top: 8px;
+  padding: 14px 18px 12px;
+  border: 1px solid #6983a34d;
+  background: linear-gradient(160deg, #16253b40, #05080d00 70%);
+  overflow: hidden;
+}
+.memory-card::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #759cc21a;
+  pointer-events: none;
+}
+.memory-card::after {
+  /* A slow highlight sweep, like light across the PS2 menu glass. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 40%, #85d4ff0f 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: memory-card-sweep 7s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+.memory-card header,
+.memory-card footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.memory-card .small-label {
+  margin-bottom: 6px;
+}
+.memory-card h2 {
+  font-size: 16px;
+  color: #b3c4d9;
+}
+.memory-card-total {
+  margin: 0;
+  font: 10px monospace;
+  letter-spacing: 0.14em;
   color: var(--blue);
-  font-size: 10px;
+  text-shadow: var(--glow);
+  white-space: nowrap;
+}
+.memory-card-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.memory-card-months,
+.memory-card-blocks {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), 1fr);
+  gap: 3px;
+}
+.memory-card-months {
+  /* Keeps its height when empty, so the placeholder matches the loaded card. */
+  height: 10px;
+  font: 8px/10px monospace;
   letter-spacing: 0.12em;
+  color: #93a3b9;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.coming-soon span::after {
-  content: "COMING SOON";
-  animation: decode-coming-soon 4s steps(1, end) infinite;
+.memory-card-blocks {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
 }
-@keyframes decode-coming-soon {
-  0% { content: "X7#%9@ 4?0!"; }
-  5% { content: "C$8/2& %3#N"; }
-  10% { content: "CO!7@* S%4?"; }
-  15% { content: "COM#8+ SO!%"; }
-  20% { content: "COMI?@ SOO#"; }
-  25%, 85% { content: "COMING SOON"; }
-  90% { content: "C%M1NG S#0N"; }
-  95% { content: "#7&/9@ 4?0!"; }
+.memory-card-blocks i,
+.memory-card-legend i {
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid #6983a326;
+  background: #0b131e;
+}
+.memory-card-blocks i {
+  opacity: 0;
+  animation: memory-card-load 420ms ease-out forwards;
+  animation-delay: calc(var(--column) * 45ms + 150ms);
+  transition:
+    transform 150ms,
+    border-color 150ms;
+}
+.memory-card i[data-level="1"] {
+  background: #0d3550;
+  border-color: #1b5d8455;
+}
+.memory-card i[data-level="2"] {
+  background: #13628f;
+  border-color: #28bded55;
+}
+.memory-card i[data-level="3"] {
+  background: #1fa3d6;
+  border-color: #6fd3ff80;
+  box-shadow: 0 0 5px #28bded55;
+}
+.memory-card i[data-level="4"] {
+  background: #a4e9ff;
+  border-color: #e0f7ff;
+  box-shadow:
+    0 0 4px #33bfffcc,
+    0 0 12px #007dc680;
+}
+.memory-card-blocks i[data-active] {
+  transform: scale(1.35);
+  border-color: #fff;
+  position: relative;
+  z-index: 1;
+}
+.memory-card footer {
+  margin-top: 10px;
+  align-items: center;
+}
+.memory-card-readout {
+  margin: 0;
+  font: 9px monospace;
+  letter-spacing: 0.12em;
+  color: #a2b2c5;
+  text-transform: uppercase;
+}
+.memory-card-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font: 8px monospace;
+  letter-spacing: 0.12em;
+  color: #93a3b9;
+}
+.memory-card-legend i {
+  width: 8px;
+}
+.memory-card-legend i:first-of-type {
+  margin-left: 4px;
+}
+.memory-card-legend i:last-of-type {
+  margin-right: 4px;
+}
+.memory-card-readout.memory-card-status {
+  color: var(--blue);
+  animation: memory-card-blink 1.2s steps(2, jump-none) infinite;
+}
+.memory-card-blocks[data-empty] i {
+  opacity: 0.6;
+  animation: none;
+}
+@keyframes memory-card-load {
+  from {
+    opacity: 0;
+    filter: brightness(2.5);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes memory-card-sweep {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes memory-card-blink {
+  to {
+    opacity: 0.45;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .coming-soon span::after { animation: none; }
+  .memory-card::after {
+    display: none;
+  }
+  .memory-card-blocks i,
+  .memory-card-status {
+    animation: none;
+    opacity: 1;
+  }
 }
 .contact-links {
   margin-top: 30px;
@@ -715,6 +874,10 @@ progress::-moz-progress-bar {
   .content-page > h1 {
     font-size: 30px;
     margin-bottom: 22px;
+  }
+  .memory-card {
+    /* Scrolls clear of the fixed duck in the bottom-right corner. */
+    margin-bottom: 72px;
   }
 }
 @media (max-width: 760px), (max-height: 560px) and (orientation: landscape) {

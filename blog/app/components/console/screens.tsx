@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { posts, projects, socialLinks } from "../../content/site";
 import { useSpotify } from "../../hooks/useSpotify";
+import { ContributionGraph, type ContributionDay } from "./contribution-graph";
 
 export function ScreenHeading({ title }: { title: string }) {
   return <h1 tabIndex={-1}>{title}</h1>;
@@ -51,29 +52,25 @@ export function About() {
     </section>
   );
 }
-export function Projects() {
+export function Projects({ contributions }: { contributions: Promise<ContributionDay[] | null> }) {
   return (
     <section className="content-page">
       <ScreenHeading title="Projects" />
       {projects.length ? (
         <div className="entry-list">
-          {projects.map((project) =>
-            project.href ? (
-              <a key={project.title} className="entry-card" href={project.href} target="_blank" rel="noreferrer">
-                <h2>{project.title}</h2>
-                <p>{project.description}</p>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <article key={project.title} className="entry-card">
-                <h2>{project.title}</h2>
-                <p>{project.description}</p>
-                <div className="coming-soon" aria-label="Coming soon">
-                  <span aria-hidden="true" />
-                </div>
-              </article>
-            ),
-          )}
+          {projects.map((project) => (
+            <a
+              key={project.href}
+              className="entry-card"
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <h2>{project.title}</h2>
+              <p>{project.description}</p>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
         </div>
       ) : (
         <EmptyState icon="▤" title="No saved projects yet">
@@ -83,6 +80,7 @@ export function Projects() {
       <a className="text-link" href={socialLinks[0].href} target="_blank" rel="noreferrer">
         Explore my GitHub <span aria-hidden="true">↗</span>
       </a>
+      <ContributionGraph contributions={contributions} />
     </section>
   );
 }

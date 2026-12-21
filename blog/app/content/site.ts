@@ -14,7 +14,7 @@ export const socialLinks = [
 export interface Project {
   title: string;
   description: string;
-  href?: string;
+  href: string;
 }
 export interface Post {
   title: string;
@@ -23,9 +23,10 @@ export interface Post {
 }
 export const projects: Project[] = [
   {
-    title: "Project Signal",
+    title: "Motyf",
     description:
-      "A foundation for ideas without edges. One shared space, many ways to create, and a much bigger picture taking shape.",
+      "A visual workspace for design teams. Lay out plans, references, and material swatches on one open canvas, compare directions side by side, and mark up PDF drawing sets where the details live. Now in limited preview.",
+    href: "https://motyf.app",
   },
   {
     title: "Minecraft Companion Bot",
