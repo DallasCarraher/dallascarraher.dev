@@ -35,8 +35,11 @@ console.log(`  ${redirect_uri}\n`);
 console.log("Open this URL to authorize (attempting to open it automatically):");
 console.log(`  ${authorizeUrl.toString()}\n`);
 
-const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
-Bun.spawn([opener, authorizeUrl.toString()], { stdout: "ignore", stderr: "ignore" }).exited.catch(() => {});
+const opener =
+  process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
+Bun.spawn([opener, authorizeUrl.toString()], { stdout: "ignore", stderr: "ignore" }).exited.catch(
+  () => {},
+);
 
 async function getCodeViaLocalServer(): Promise<string> {
   const port = Number(redirectUrl.port || 80);
@@ -55,7 +58,9 @@ async function getCodeViaLocalServer(): Promise<string> {
 
       if (error) {
         reject(new Error(`Spotify authorization denied: ${error}`));
-        return new Response(`Authorization failed: ${error}. You can close this tab.`, { status: 400 });
+        return new Response(`Authorization failed: ${error}. You can close this tab.`, {
+          status: 400,
+        });
       }
       if (!code) {
         reject(new Error("No authorization code in callback"));
@@ -63,9 +68,12 @@ async function getCodeViaLocalServer(): Promise<string> {
       }
 
       resolve(code);
-      return new Response("Authorization received. You can close this tab and return to the terminal.", {
-        headers: { "Content-Type": "text/plain" },
-      });
+      return new Response(
+        "Authorization received. You can close this tab and return to the terminal.",
+        {
+          headers: { "Content-Type": "text/plain" },
+        },
+      );
     },
   });
 
@@ -77,7 +85,9 @@ async function getCodeViaLocalServer(): Promise<string> {
 }
 
 async function getCodeViaManualPaste(): Promise<string> {
-  console.log("After approving, Spotify will redirect your browser to a URL containing '?code=...'.");
+  console.log(
+    "After approving, Spotify will redirect your browser to a URL containing '?code=...'.",
+  );
   console.log("That page may show an error or 404 — that's fine, the code is in the address bar.");
   console.log("Paste the full redirected URL (or just the code) here:\n");
 
@@ -120,7 +130,11 @@ if (!tokenResponse.ok) {
   process.exit(1);
 }
 
-const data = (await tokenResponse.json()) as { refresh_token: string; access_token: string; scope: string };
+const data = (await tokenResponse.json()) as {
+  refresh_token: string;
+  access_token: string;
+  scope: string;
+};
 
 console.log("\nSuccess. New refresh token (set this as SPOTIFY_REFRESH_TOKEN in Vercel):\n");
 console.log(data.refresh_token);
